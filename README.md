@@ -11,6 +11,8 @@ Swedish calendar in Emacs, fork from Daniel Jensen's official package [repositor
 
 # History
 
+1.13 - Fix linter errors from melpazoid
+
 1.12 - Fixes for MELPA inclusion
 
 1.11 - UTF-8, feature, fix warnings. (Arthur Miller)

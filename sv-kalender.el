@@ -4,7 +4,8 @@
 
 ;; Author: Daniel Jensen <daniel@bigwalter.net>
 ;; URL: https://github.com/impaktor/sv-kalender
-;; Version: 1.12
+;; Version: 1.13
+;; Package-Requires: ((emacs "29.1"))
 ;; Keywords: calendar swedish localization
 
 ;; This file is not part of GNU Emacs.
@@ -36,6 +37,7 @@
 
 ;;; History (ändringar):
 
+;; 1.13 - Fix linter errors from melpazoid
 ;; 1.12 - Fixes for MELPA inclusion
 ;; 1.11 - UTF-8, feature, fix warnings. (Arthur Miller)
 ;; 1.10 - Fix abbrev names. (Thanks, Arthur Miller!)
@@ -59,23 +61,23 @@
 (require 'lunar)
 
 ;; Veckan börjar med en måndag
-(setq calendar-week-start-day 1)
+(setopt calendar-week-start-day 1)
 
 ;; Använd "europeiska" datum (dag/måndad)
-(setq calendar-date-style 'european)
+(setopt calendar-date-style 'european)
 
 ;; Datumformat
-(setq calendar-date-display-form
+(setopt calendar-date-display-form
       '((if dayname
             (concat dayname ", "))
         day " " monthname " " year))
 
 ;; 24-timmarsklocka utan tidszon
-(setq calendar-time-display-form
+(setopt calendar-time-display-form
       '(24-hours ":" minutes))
 
 ;; Dagarnas namn
-(setq calendar-day-name-array
+(setopt calendar-day-name-array
       ["söndag" "måndag" "tisdag" "onsdag" "torsdag" "fredag" "lördag"]
       calendar-day-abbrev-array
       ["sön" "mån" "tis" "ons" "tors" "fre" "lör"]
@@ -83,7 +85,7 @@
       ["sö" "må" "ti" "on" "to" "fr" "lö"])
 
 ;; Månadernas namn
-(setq calendar-month-name-array
+(setopt calendar-month-name-array
       ["januari" "februari" "mars" "april" "maj" "juni"
        "juli" "augusti" "september" "oktober" "november" "december"]
       calendar-month-abbrev-array
@@ -147,7 +149,7 @@ Beräkna påskdagen för år YEAR."
     (calendar-dayname-on-or-before 0 (+ paschal-moon 7))))
 
 ;; Helgdagar
-(setq holiday-general-holidays
+(setopt holiday-general-holidays
       '((holiday-fixed 1 1 "Nyårsdagen")
         (holiday-fixed 1 6 "Trettondedag jul")
 
@@ -192,7 +194,7 @@ Beräkna påskdagen för år YEAR."
         (holiday-fixed 12 26 "Annandag jul")))
 
 ;; Andra högtider
-(setq holiday-other-holidays
+(setopt holiday-other-holidays
       '((holiday-fixed 1 13 "Tjugondag Knut")
         (unless sv-kalender-hide-some-holidays
           (holiday-fixed 1 28 "Konungens namnsdag"))
@@ -255,7 +257,7 @@ Beräkna påskdagen för år YEAR."
         (holiday-fixed 12 31 "Nyårsafton")))
 
 ;; Solstånd, dagjämningar, vinter- och sommartid
-(setq holiday-solar-holidays
+(setopt holiday-solar-holidays
       (if sv-kalender-hide-some-holidays
           nil
         '((if (fboundp 'atan)
@@ -263,7 +265,7 @@ Beräkna påskdagen för år YEAR."
           (if (progn
                 (require 'cal-dst)
                 t)
-              (funcall 'holiday-sexp calendar-daylight-savings-starts
+              (funcall #'holiday-sexp calendar-daylight-savings-starts
                        '(format "Sommartid börjar %s"
                                 (if
                                     (fboundp 'atan)
@@ -272,7 +274,7 @@ Beräkna påskdagen för år YEAR."
                                         (float 60))
                                      calendar-standard-time-zone-name)
                                   ""))))
-          (funcall 'holiday-sexp calendar-daylight-savings-ends
+          (funcall #'holiday-sexp calendar-daylight-savings-ends
                    '(format "Vintertid börjar %s"
                             (if
                                 (fboundp 'atan)
@@ -283,7 +285,7 @@ Beräkna påskdagen för år YEAR."
                               ""))))))
 
 ;; Listan med kalenderns helgdagar
-(setq calendar-holidays
+(setopt calendar-holidays
       (append holiday-general-holidays holiday-local-holidays
               holiday-other-holidays holiday-solar-holidays))
 
